@@ -1,0 +1,616 @@
+<html>
+    <head>
+
+    </head>
+
+    <style>
+        * {
+            margin: 0;
+            box-sizing: border-box;
+
+            --black: rgba(0,0,0,1);
+        }
+
+        body {
+            display: flex;
+            flex-flow: column;
+        }
+
+        section {
+            max-width: 1920px;
+            width: 100%;
+            overflow: hidden;
+            margin: 0 auto;
+            padding: 0 10px;
+        }
+
+        .section {
+            width: 100%;
+        }
+
+        .slide {
+            width: calc(var(--plus-gap) / var(--slides) - var(--gap));
+            max-width: var(--slide-width);
+            border: solid 1px rgba(0,0,0,1);
+            height: 300px;
+        }
+
+        .slide > p:nth-child(1) {
+            background: lightblue;
+        }
+
+        .slide > p:nth-child(2) {
+            background: pink;
+        }
+
+        .slide > p:nth-child(3) {
+            background: yellow;
+        }
+
+        .slide.active {
+            background: lightgreen;
+        }
+
+        .slider {
+            --slide-width: 300px;
+            --gap: 1vw;
+            --slides-to-show: 1;
+            --slides: 1;
+            --plus-gap: calc(100% + var(--gap));
+
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            justify-content: center;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .slider--2 {
+            max-width: 1400px;
+            --slide-width: 350px;
+            --gap: 2rem;
+            --slides-to-show: 1;
+            --slides: 1;
+            --plus-gap: calc(100% + var(--gap));
+        }
+
+        .window {
+            max-width: calc(var(--slides-to-show) * (var(--slide-width) + var(--gap)) - var(--gap));
+            width: 100%;
+            grid-column: 1 / span 3;
+            margin: 0 auto;
+            /* overflow: hidden; */
+        }
+
+        .track {
+            --move-track: 0;
+            --mouse-move: 0px;
+            --crr-slide-width: calc(var(--plus-gap) / var(--slides-to-show));
+            min-width: calc(var(--crr-slide-width) * var(--slides) - var(--gap));
+            transform: translateX( calc( (var(--plus-gap) / var(--slides)) * var(--move-track) - var(--mouse-move)));
+            display: flex;
+            gap: var(--gap);
+        }
+
+        .prev,
+        .next {
+            width: 50px;
+            height: 50px;
+            background: aqua;
+            border-radius: 50%;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .prev::before,
+        .next::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            display: block;
+            width: 30%;
+            height: 30%;
+            transform: translate(-50%, -50%) rotate(45deg);
+            left: 50%;
+        }
+
+        .prev::before {
+            border-left: solid 0.3rem var(--black);
+            border-bottom: solid 0.3rem var(--black);
+        }
+
+        .next::before {
+            border-right: solid 0.3rem var(--black);
+            border-top: solid 0.3rem var(--black);
+        }
+
+        .dots {
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dots .dot {
+            --size: 30px;
+
+            height: var(--size);
+            width: var(--size);
+            background-color: pink;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .dots .dot.active {
+            --size: 40px;
+        }
+    </style>
+
+    <body>
+        <section>
+            <div class="shell">
+                <h1>Slider test</h1>
+
+                <div
+                class="slider"
+                move-style="transform"
+                transition-time="0.5s"
+                slides="1-0, 2-400, 3-600, 4-800, 5-1000, 6-1200, 7-1300, 8-1500">
+                    <div class="window">
+                        <div class="track">
+                            <div class="slide">
+                                <p>Number 1</p>
+                                <p>Some content</p>
+                                <p>Some more content</p>
+                                <p>Even some more content</p>
+                            </div>
+                            <div class="slide">
+                                <p>Number two</p>
+                                <p>Another some content</p>
+                                <p>Another more content</p>
+                                <p>Another content</p>
+                            </div>
+                            <div class="slide">
+                                <p>TRES</p>
+                                <p>Third some</p>
+                                <p>Third more</p>
+                                <p>And a third even more conent</p>
+                            </div>
+                            <div class="slide">
+                                <p>Quater</p>
+                                <p>This is a slide</p>
+                                <p>With four times the content</p>
+                                <p>And four times the even more content</p>
+                            </div>
+                            <div class="slide">
+                                <p>100% divided by 20%</p>
+                                <p>!!!!!!!!!!!!</p>
+                                <p>???????????</p>
+                                <p>...........</p>
+                            </div>
+                            <div class="slide">
+                                <p>Half a third</p>
+                                <p>The original slide</p>
+                                <p>That used to have some content</p>
+                                <p>I guess</p>
+                            </div>
+                            <div class="slide">
+                                <p>The 5th prime number</p>
+                                <p>The last copy</p>
+                                <p>Of a copy of a copy of a copy</p>
+                                <p>Everything it contains has been contained before</p>
+                            </div>
+                            <div class="slide">
+                                <p>2 to the power of 3</p>
+                                <p>The last-er copy</p>
+                                <p>Of a copy of a copy of a copy</p>
+                                <p>Everything it contains has been contained before</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="prev"></div>
+                    <div class="dots"></div>
+                    <div class="next"></div>
+                </div>
+
+                <div
+                class="slider slider--2"
+                move-style="transform"
+                transition-time="1s"
+                slides="1-0, 2-600, 3-900, 4-1200, 5-1300, 6-1400">
+                    <div class="window">
+                        <div class="track">
+                            <div class="slide">
+                                <p>Number 1</p>
+                                <p>Some content</p>
+                                <p>Some more content</p>
+                                <p>Even some more content</p>
+                            </div>
+                            <div class="slide">
+                                <p>Number two</p>
+                                <p>Another some content</p>
+                                <p>Another more content</p>
+                                <p>Another content</p>
+                            </div>
+                            <div class="slide">
+                                <p>TRES</p>
+                                <p>Third some</p>
+                                <p>Third more</p>
+                                <p>And a third even more conent</p>
+                            </div>
+                            <div class="slide">
+                                <p>Quater</p>
+                                <p>This is a slide</p>
+                                <p>With four times the content</p>
+                                <p>And four times the even more content</p>
+                            </div>
+                            <div class="slide">
+                                <p>100% divided by 20%</p>
+                                <p>!!!!!!!!!!!!</p>
+                                <p>???????????</p>
+                                <p>...........</p>
+                            </div>
+                            <div class="slide">
+                                <p>Half a third</p>
+                                <p>The original slide</p>
+                                <p>That used to have some content</p>
+                                <p>I guess</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="prev"></div>
+                    <div class="dots"></div>
+                    <div class="next"></div>
+                </div>
+            </div>
+        </section>
+    </body>
+
+    <script>
+        function select(selector, parent = document) {
+            return parent.querySelector(selector);
+        }
+
+        function selectAll(selector, parent = document) {
+            return parent.querySelectorAll(selector);
+        }
+
+        function setProperty(object, property, value) {
+            object.style.setProperty(property, value);
+        }
+
+        let s_transition = "transition";
+        let s_active = "active";
+        let s_slide = ".slide";
+        let s_slider = s_slide + "r";
+        let s_mouse = "mouse";
+
+        selectAll(s_slider).forEach(function(slider_item) {
+            let currSlide = 0;
+            let slider = slider_item;
+            let allSlides = selectAll(s_slide, slider);
+            //console.log(allSlides);
+            let track = select(".track", slider);
+            setProperty(track, "--slides", allSlides.length);
+            let maxSlides = 1;
+            let maxVisible = 9999;
+            let trans = slider.getAttribute("move-style") + " " + slider.getAttribute("transition-time");
+            let slideTrans = "all " + slider.getAttribute("transition-time");
+            let sliding = false;
+            let newBefore = 2;
+            //let clonedSlides = 2 * maxSlides;
+
+            let breakpointsAttr = slider.getAttribute("slides");
+            breakpointsAttr = breakpointsAttr.split(",");
+            let breakpoints = [];
+            
+            breakpointsAttr.forEach(function(item) {
+                //console.log(item);
+                let split = item.split("-");
+                //console.log("Slides: " + parseInt(split[0]) + "; Min width: " + parseInt(split[1]));
+                breakpoints.push([parseInt(split[0]), parseInt(split[1])]);
+
+                if (maxSlides < parseInt(split[0])) {
+                    maxSlides = parseInt(split[0]);
+                }
+            });
+            maxVisible = maxSlides;
+
+            let newAfter = maxSlides + 3;//maximum visible plus three more to the end
+            let totalSlides = allSlides.length + newBefore + newAfter;//two extra to the back
+
+            setProperty(select(s_slider + " .track", slider), "--slides", totalSlides);
+            let newSlides = [];
+
+            //create new slides
+            let newItems = 0;
+            let newRare = 0;
+            for (let i = 0; i < allSlides.length; i++) {
+                allSlides[i].classList.add("slide--" + i);
+
+                let newSlide = allSlides[i].cloneNode(true);//a brand new object for a node must be created
+                newSlide.classList.add("clone");
+                newSlides.push(newSlide);
+                track.appendChild(newSlide);
+                    
+                if (i >= allSlides.length - newBefore && newRare < 2) {
+                    let newSlide = allSlides[i].cloneNode(true);
+                    newSlide.classList.add("clone");
+                    newSlides.push(newSlide);
+                    track.insertBefore(newSlide, allSlides[0]);
+                    newRare++;
+                }
+                //after the last slide, the cloned slides are visible, requiring more to be added
+                if (i === allSlides.length - 1) {
+                    i = -1;
+                }
+                newItems++;
+                if (newItems >= newAfter) {
+                    break;
+                }
+            }
+
+            let trackSlides = selectAll(s_slide, slider);
+            //create dots
+            let dots = select(".dots", slider);
+
+            for (let i = 0; i < allSlides.length; i++) {
+                let div = document.createElement("div");
+                div.setAttribute("slide", i);
+                div.setAttribute("class", "dot dot--" + i);
+
+                div.addEventListener("click", function() {
+                    if (sliding) { return; }
+
+                    changeSlide(parseInt(this.getAttribute("slide")));
+
+                    let allDots = selectAll(".dot", slider);
+                    allDots.forEach(function(element) {
+                        element.classList.remove(s_active);
+                    });
+
+                    this.classList.add(s_active);
+                });
+
+                dots.append(div);
+            }
+
+            function switchVisibility(state) {
+                let opacity = "";
+                let display = "";
+
+                if (state === false) {
+                    //console.log("hey");
+                    opacity = "0";
+                    display = "none";
+                }
+
+                selectAll(".clone", slider).forEach(function (el) {
+                    setProperty(el, "opacity", opacity);
+                });
+                selectAll(".prev, .dots, .next", slider).forEach(function (el) {
+                    setProperty(el, "display", display);
+                });
+            }
+
+            function setVisible() {
+                //console.log(maxSlides + " " + maxVisible);
+                let showSlides = 0;
+                for (let i = 0; i < breakpoints.length; i++) {
+                    if (breakpoints[i][1] < window.innerWidth) {
+                        showSlides = breakpoints[i][0];
+                    }
+                }
+                //console.log(select(s_slider, slider));
+                setProperty(slider, "--slides-to-show", showSlides);
+                maxSlides = showSlides;
+
+                if (maxSlides >= maxVisible) {
+                    switchVisibility(false);
+                    currSlide = 1;
+                    if (trackSlides) {
+                        changeSlide(currSlide);
+                    }
+                    
+                }
+                else {
+                    switchVisibility(true);
+                }
+            }
+            setVisible();
+
+            let wait = false;
+            window.addEventListener("resize", function(event) {
+                if (wait) { return; }
+                wait = true;
+
+                setTimeout(function() {
+                    setVisible();
+                    changeSlide(currSlide, false);
+                    wait = false;
+                }, 100);
+                
+            });
+
+            function setStrackPos(moveTo) {
+                let moveTrack = parseInt(moveTo) + newBefore;
+                track.style.setProperty("--move-track", -moveTrack);
+            }
+
+            function setActiveSlides(smooth = true) {
+                let count = 0;
+                trackSlides.forEach(function(slide) {
+                    if (count < currSlide + newBefore || count > currSlide + maxSlides + 1) {
+                        slide.classList.remove(s_active);
+                    }
+                    else {
+                        slide.classList.add(s_active);
+                    }
+
+                    if (smooth) {
+                        setProperty(slide, s_transition, slideTrans);
+                    }
+                    else {
+                        setProperty(slide, s_transition, "");
+                    }
+
+                    count++;
+                });
+            }
+
+            function moveSlider(moveTo, smooth = true) {
+                if (maxSlides >= maxVisible) {
+                    moveTo = 0;
+                    smooth = false;
+                    currSlide = 0;
+                }
+
+                let moveTrack = parseInt(moveTo) + newBefore;
+                track.style.setProperty("--mouse-move", "0px");
+                setStrackPos(moveTo);
+
+                let allDots = selectAll(".dot", slider);
+                allDots.forEach(function(element) {
+                    element.classList.remove(s_active);
+                });
+
+                if (smooth) {
+                    sliding = true;
+                    setProperty(track, s_transition, trans);
+                    setProperty(track, "user-select", "none");
+                }
+
+                setActiveSlides(true);
+
+                if (currSlide < 0) {
+                    currSlide = allSlides.length - 1;
+                }
+                else if (currSlide >= allSlides.length) {
+                    currSlide = 0;
+                }
+                if (smooth === false) {
+                    setStrackPos(currSlide);
+                    setActiveSlides(false);
+                }
+                select(".dot--" + currSlide, slider).classList.add(s_active);
+                
+            }
+
+            track.addEventListener("transitionend", function(event) {
+                setProperty(track, s_transition, "");
+                setProperty(track, "user-select", "");
+                
+                sliding = false;
+
+                if (currSlide === 0 || currSlide === allSlides.length - 1) {
+                    moveSlider(currSlide, false);//at this point currSlide may have been reset after going out of bounds, so an instant transition must be made
+                }
+
+                trackSlides.forEach(function(slide) {
+                    setProperty(slide, s_transition, "");
+                    //slide.style.setProperty(s_transition, "none");
+                });
+            });
+
+            function changeSlide(newSlide, smooth = true) {
+                if (sliding) { return; }
+                //if (newSlide === currSlide) { return; }
+                currSlide = newSlide;
+                moveSlider(currSlide, smooth);
+            }
+
+            function nextSlide() {
+                changeSlide(currSlide + 1);
+            }
+
+            function prevSlide() {
+                changeSlide(currSlide - 1);
+            }
+
+            select(".next", slider).addEventListener("click", nextSlide);
+            select(".prev", slider).addEventListener("click", prevSlide);
+
+            moveSlider(0, false);
+
+            let mouseOver = false;
+            let delay = 3000;
+            //let effDelay = delay;
+            let intervalInd = [];//may be overkill, but I am using an array in case timers fail to clear properly, but a new one gets created anyway
+            let mouseDown = false;
+
+            function startTimer() {
+                intervalInd.push(setInterval(function() {
+                    if (mouseOver) { return; }
+                    changeSlide(currSlide + 1);
+                    //console.log("Tick!");
+                }, delay));
+            }
+
+            function clearTimer() {
+                let message = "Cleared: "
+                intervalInd.forEach(function(el) {
+                    message += el + " ";
+                    clearInterval(el);
+                });
+                //console.log(message);
+                intervalInd = [];
+            }
+            startTimer();
+
+            slider.addEventListener(s_mouse + "enter", function(event) {
+                //console.log("enter");
+                clearTimer();
+            });
+
+            slider.addEventListener(s_mouse + "leave", function(event) {
+                clearTimer();//in case the timer were not cleared for some reason
+                startTimer();
+            });
+
+            let sliderWindow = select(".window", slider);
+            let mouseStart = 0;
+            let slideWidth = 0;
+            let moveTo = currSlide;
+            sliderWindow.addEventListener(s_mouse + "down", function(event) {
+                slideWidth = track.offsetWidth / totalSlides;
+                setProperty(track, "user-select", "none");
+                if (sliding) { return; }
+                mouseDown = true;
+            });
+            document.addEventListener(s_mouse + "down", function(event) {
+                mouseStart = event.clientX;
+            });
+            document.addEventListener(s_mouse + "up", function(event) {
+                if (mouseDown) {
+                    setProperty(track, "user-select", "");
+                    changeSlide(currSlide);
+                }
+
+                mouseDown = false;
+                //updateAuto();
+            });
+            document.addEventListener(s_mouse + "move", function(event) {
+                if (maxSlides >= maxVisible) { return; }
+                if (mouseDown === false) { return; }
+                let moved = mouseStart - event.clientX;
+
+                if (moved >= slideWidth / 2) {
+                    changeSlide(currSlide + 1, false);
+                    mouseStart -= slideWidth;
+                    moved = -moved;//at the moment of changing the slide, the track's mouse move offset must be switched from positive to negative or vice versa
+                }
+                else if (moved < -slideWidth / 2) {
+                    changeSlide(currSlide - 1, false);
+                    mouseStart += slideWidth;
+                    moved = -moved;
+                }
+
+                track.style.setProperty("--" + s_mouse + "-move", moved + "px");
+            });
+
+        });
+    </script>
+</html>
